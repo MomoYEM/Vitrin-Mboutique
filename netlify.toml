@@ -1,0 +1,21 @@
+# Vitrin — Configuration Netlify
+#
+# Le plugin officiel @netlify/plugin-nextjs détecte automatiquement les
+# Route Handlers Next.js et les déploie en fonctions serverless Node.js
+# (requis ici car app/api/admin/upload/route.ts utilise la bibliothèque
+# native `sharp`, incompatible avec le runtime Edge).
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
